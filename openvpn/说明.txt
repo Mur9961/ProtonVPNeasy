@@ -1,0 +1,42 @@
+OpenVPN 客户端安装包（Windows / macOS）
+=====================================
+
+本目录提供配合 ProtonVPNeasy 使用的 OpenVPN 客户端软件。
+源码 / 开发机原始位置：/Users/macmini/Desktop/ProtonVPNeasy/openvpn
+本说明文件与下载清单随源码放在仓库 openvpn/ 目录；两个安装包本体较大，已作为
+GitHub Releases v1.2.0 的附件上传（文件名与本说明一致），macOS 安装包
+ProtonVPNeasy-1.2.0-macOS.dmg 内部也内置了 Tunnelblick-10.0.1-build-6570-macOS.dmg。
+
+---------------------------------------------------------------
+1) macOS：Tunnelblick-10.0.1-build-6570-macOS.dmg   (28 MB)
+---------------------------------------------------------------
+- 版本：Tunnelblick 10.0.1 build 6570（稳定版），来自 tunnelblick.net
+- 用途：macOS 版 ProtonVPNeasy 通过 Tunnelblick 自带的 openvpn 二进制建立隧道
+- 安装：双击 dmg，把 Tunnelblick 拖进「应用程序」；首次运行需允许系统扩展。
+  已安装则无需重复安装（程序会自动检测 /Applications/Tunnelblick.app 内的 openvpn）。
+- 程序查找顺序：Tunnelblick 自带 openvpn → Homebrew / PATH 中的 openvpn。
+- 导入配置：直接双击任意 .ovpn 文件即可，或在 Tunnelblick 菜单「配置 → 添加配置」选择 .ovpn。
+- 官网：https://tunnelblick.net
+
+---------------------------------------------------------------
+2) Windows：OpenVPN-2.7.8-stable-amd64-Windows.msi   (5.6 MB)
+---------------------------------------------------------------
+- 版本：2.7.8-I001（amd64），来自 OpenVPN 官方构建站 build.openvpn.net
+- 双击安装，会一并装上 openvpn-gui.exe、TAP/ovpn-dco 虚拟网卡驱动
+- 安装后：开始菜单 → OpenVPN GUI → 导入 .ovpn 配置即可连接
+- 下载源：https://build.openvpn.net/downloads/releases/latest/openvpn-latest-stable-amd64.msi
+
+校验值（SHA256）
+----------------
+请以实际文件为准，可用 `shasum -a 256 <文件名>` 校验：
+  4187023a8a33b11cfccd12bb021f21ec942e4758b1c7f20102c136cda97a73c7  Tunnelblick-10.0.1-build-6570-macOS.dmg
+  1ea61a3056905b90607d4b0f084c04e5cf3043e07cf192d9cd44b0474f29cc49  OpenVPN-2.7.8-stable-amd64-Windows.msi
+
+说明
+----
+- ProtonVPNeasy 的 macOS 版与 Windows 版共用同一批 .ovpn 配置；
+  macOS 版使用 Tunnelblick（该平台事实标准，Proton 官方文档推荐），
+  Windows 版使用 OpenVPN 官方 MSI。
+- 源码直接运行时，程序按 <源码根目录>/openvpn 查找该目录；
+  打包为 ProtonVPNeasy.app 后，位于 ProtonVPNeasy.app/Contents/Resources/openvpn。
+- 不要把 openvpn 客户端安装包与自己的 .ovpn 登录凭据/配置文件一起随意公开分享。

@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+config/
+logs/
+*.bak*
+提取工具/profile/
+提取工具/logs/
+提取工具/node_modules/
+openvpn/*.dmg
+openvpn/*.msi

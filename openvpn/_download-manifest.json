@@ -1,0 +1,16 @@
+[
+ {
+  "name": "OpenVPN-2.7.8-stable-amd64-Windows.msi",
+  "platform": "Windows",
+  "size": 5885952,
+  "url": "https://build.openvpn.net/downloads/releases/latest/openvpn-latest-stable-amd64.msi",
+  "magic": "d0 cf 11 e0 a1 b1 1a e1"
+ },
+ {
+  "name": "Tunnelblick-10.0.1-build-6570-macOS.dmg",
+  "platform": "macOS",
+  "size": 29373857,
+  "url": "https://tunnelblick.net/iprelease/Tunnelblick_10.0.1_build_6570.dmg",
+  "magic": "78 01 73 75 f3 54 08 70"
+ }
+]

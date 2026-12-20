@@ -1,0 +1,50 @@
+Proton VPN 免费服务器配置提取工具 —— 使用说明
+================================================
+
+【用途】
+  一键从 Proton VPN 官网提取全部免费服务器的 OpenVPN 配置文件，
+  自动按「操作系统 / 协议 / 国家」整理好，并刷新「文件清单.csv」。
+  支持断点续传：已经在的文件会自动跳过，中途关掉也没关系，重跑自动补缺。
+
+【使用方法】
+  Windows：双击运行「提取免费服务器.bat」，然后按屏幕提示输入序号回车即可。
+  macOS：在终端进入本目录执行 `node extract_free_servers.js`（或在软件界面点「一键提取」）。
+  常用的是第 1 项：下载 / 更新全部配置。
+  第一次全量下载大约需要 5～15 分钟（取决于网络），之后补充新服务器会快很多。
+
+【首次使用 / 登录过期】
+  工具会先自动检测登录状态：
+  - 已登录：直接进入菜单（正常情况下都是这种）；
+  - 未登录 / 过期：会打开一个浏览器窗口，请你在窗口里登录 Proton 账号，
+    登录完成后回到命令窗口按【回车】，工具会自动继续。
+    登录状态会保存在本工具的 profile 文件夹里，下次不用再登。
+
+【输出位置】
+  默认输出到：<当前用户桌面>/服务器/OpenVPN配置/免费服务器/
+    Windows\UDP\<国家>\*.ovpn
+    Windows\TCP\<国家>\*.ovpn
+    macOS\UDP\<国家>\*.ovpn
+    macOS\TCP\<国家>\*.ovpn
+  （免费账号只能提取到免费服务器 *-FREE#，这是账号权限决定的。）
+  可用环境变量 PROTONVPN_OUTPUT 或命令行参数 --out=目标文件夹 修改。
+
+【常见问题】
+  - 提示网络错误：检查系统代理连通性 PROTONVPN_PROXY 是否可用；
+    如果本机正连着 VPN，请先断开 VPN 再重试。
+  - 中途中断：重新运行即可，已下载的文件会自动跳过，只补缺失的。
+  - 想把输出放到别处：修改开头 CONFIG 里的 outRoot；或者在命令行加参数 --out=目标文件夹。
+  - profile 文件夹保存着登录状态，请勿上传、请勿分享；
+    如需彻底退出登录，删掉 profile 文件夹即可（下次运行需重新登录）。
+
+【高级用法（命令行）】
+  extract_free_servers.js --all       直接全量下载/更新（跳过已有）
+  extract_free_servers.js --windows   只下载/更新 Windows 版
+  extract_free_servers.js --macos     只下载/更新 macOS 版
+  extract_free_servers.js --force     强制重新下载全部（覆盖已有文件）
+  extract_free_servers.js --list      只查看当前免费服务器清单，不下载
+
+【目录内容】
+  extract_free_servers.js ← 主程序（Node.js 脚本）
+  node_modules\           ← 内置依赖（playwright-core），请勿删除
+  profile\                ← 浏览器登录状态（自动生成，请勿上传/分享）
+  logs\                   ← 每次运行的日志（排错用，自动生成）
